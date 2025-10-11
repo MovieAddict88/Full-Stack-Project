@@ -1,0 +1,6 @@
+:root{--brand:#3b82f6;--accent:#f43f5e}
+.navbar{background:linear-gradient(90deg,var(--brand),var(--accent))}
+.btn-primary{background-color:var(--brand);border-color:var(--brand)}
+.btn-success{background-color:#16a34a;border-color:#16a34a}
+.card{border:0}
+footer{background:linear-gradient(90deg,#111827,#1f2937)}
