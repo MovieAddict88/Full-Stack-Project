@@ -1,0 +1,1 @@
+<?php /** @var string $title */ /** @var array $documents */ $user = \App\Core\Auth::user(); $csrf = \App\Core\Security::generateCsrfToken(); $content = __FILE__ . '.content.php'; include __DIR__ . '/../layouts/main.php'; return; ?>
