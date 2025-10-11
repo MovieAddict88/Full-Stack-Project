@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `role` ENUM('admin', 'user') NOT NULL DEFAULT 'user' AFTER `email`;

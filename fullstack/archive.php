@@ -1,6 +1,14 @@
 <?php
-include 'includes/header.php';
+session_start();
+include 'includes/db.php';
 include 'includes/functions.php';
+
+// Check if the user is logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: /login.php");
+    exit();
+}
+include 'includes/header.php';
 ?>
 
 <div class="container">

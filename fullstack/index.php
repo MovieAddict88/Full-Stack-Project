@@ -1,7 +1,15 @@
-<?php include 'includes/header.php'; ?>
+<?php
+session_start();
 
-<div class="container">
-    <h1>Welcome to the Document Tracking Management System</h1>
-</div>
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
 
-<?php include 'includes/footer.php'; ?>
+if ($_SESSION['role'] == 'admin') {
+    header("Location: /admin/index.php");
+} else {
+    header("Location: /dashboard.php");
+}
+exit();
+?>
