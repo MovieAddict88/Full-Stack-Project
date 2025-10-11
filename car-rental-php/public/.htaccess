@@ -1,0 +1,12 @@
+# Pretty URLs via front controller
+RewriteEngine On
+
+# Force HTTPS if available (InfinityFree supports http, https via Cloudflare)
+RewriteCond %{HTTPS} !=on
+# Uncomment if forcing https via Cloudflare
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Send everything to index.php except existing files/dirs
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
