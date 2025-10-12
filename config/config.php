@@ -1,0 +1,65 @@
+<?php
+// Car Rental Management System (CRMS) - Configuration
+// Load environment variables if available
+
+if (session_status() === PHP_SESSION_NONE) {
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path' => '/',
+        'domain' => '',
+        'secure' => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_name('CRMSSESSID');
+    session_start();
+}
+
+// App
+define('APP_NAME', 'Car Rental Management System');
+define('APP_ENV', getenv('APP_ENV') ?: 'development');
+
+// Base URL autodetect (can be overridden via BASE_URL env)
+$baseUrl = getenv('BASE_URL');
+if (!$baseUrl) {
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $scriptDir = rtrim(str_replace('public', '', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    $baseUrl = $scheme . '://' . $host . $scriptDir;
+}
+$baseUrl = rtrim($baseUrl, '/') . '/';
+define('BASE_URL', $baseUrl);
+
+// Database
+define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+define('DB_NAME', getenv('DB_NAME') ?: 'crms');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
+
+// Email (optional, can be overridden via settings table)
+define('MAIL_FROM', getenv('MAIL_FROM') ?: 'no-reply@crms.local');
+
+date_default_timezone_set(getenv('TZ') ?: 'UTC');
+
+if (APP_ENV === 'development') {
+    ini_set('display_errors', '1');
+    error_reporting(E_ALL);
+} else {
+    ini_set('display_errors', '0');
+    error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_DEPRECATED);
+}
+
+// Autoloader for core classes
+spl_autoload_register(function ($class) {
+    $prefixes = [__DIR__ . '/../core/' . $class . '.php'];
+    foreach ($prefixes as $file) {
+        if (file_exists($file)) {
+            require_once $file;
+            return;
+        }
+    }
+});
+
+require_once __DIR__ . '/../core/Helpers.php';
+require_once __DIR__ . '/../core/Security.php';
