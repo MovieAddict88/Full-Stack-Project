@@ -25,8 +25,10 @@ $baseUrl = getenv('BASE_URL');
 if (!$baseUrl) {
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-    $scriptDir = rtrim(str_replace('public', '', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
-    $baseUrl = $scheme . '://' . $host . $scriptDir;
+    $scriptDir = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
+    // Trim trailing /public, /admin, or /user to get project root
+    $scriptDir = preg_replace('#/(public|admin|user)$#', '', $scriptDir);
+    $baseUrl = $scheme . '://' . $host . ($scriptDir ?: '');
 }
 $baseUrl = rtrim($baseUrl, '/') . '/';
 define('BASE_URL', $baseUrl);
