@@ -40,7 +40,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`) VALUES
-(1, 'Admin', 'admin@admin.com', '', 'admin');
+(1, 'Admin', 'admin@admin.com', '$2y$10$YjfnbH.opiayOcK7Y.ts3uTkeJGAkfeZlIB.oBBJ6ZDaoFN8c1t26', 'admin');
 
 -- --------------------------------------------------------
 
