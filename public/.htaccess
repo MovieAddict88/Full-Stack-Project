@@ -1,0 +1,19 @@
+RewriteEngine On
+
+# If the request is for an existing file or directory, serve it
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Friendly public routes
+RewriteRule ^$ index.php [L]
+RewriteRule ^cars$ cars.php [L,QSA]
+RewriteRule ^car/([0-9]+)$ car_details.php?id=$1 [L,QSA]
+RewriteRule ^login$ login.php [L,QSA]
+RewriteRule ^register$ register.php [L,QSA]
+RewriteRule ^logout$ logout.php [L,QSA]
+RewriteRule ^contact$ contact.php [L,QSA]
+
+# Friendly protected routes (forward to parent directory files)
+RewriteRule ^book/([0-9]+)$ ../user/book_car.php?car_id=$1 [L,QSA]
+RewriteRule ^payment/([0-9]+)$ ../payment_gateway.php?booking_id=$1 [L,QSA]

@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^$ index.php [L]
+RewriteRule ^cars$ cars.php [L,QSA]
+RewriteRule ^bookings$ bookings.php [L,QSA]
+RewriteRule ^users$ users.php [L,QSA]
+RewriteRule ^payments$ payments.php [L,QSA]
+RewriteRule ^reports$ reports.php [L,QSA]
+RewriteRule ^settings$ settings.php [L,QSA]
+RewriteRule ^feedback$ feedback.php [L,QSA]
