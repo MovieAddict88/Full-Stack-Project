@@ -20,8 +20,14 @@ if (session_status() === PHP_SESSION_NONE) {
 define('APP_NAME', 'Car Rental Management System');
 define('APP_ENV', getenv('APP_ENV') ?: 'development');
 
-// Base URL autodetect (can be overridden via BASE_URL env)
-$baseUrl = getenv('BASE_URL');
+// Allow local configuration overrides without editing this file
+$localConfig = __DIR__ . '/config.local.php';
+if (file_exists($localConfig)) {
+    require_once $localConfig; // may define DB_* and BASE_URL
+}
+
+// Base URL autodetect (can be overridden via BASE_URL env or config.local.php)
+$baseUrl = defined('BASE_URL') ? BASE_URL : getenv('BASE_URL');
 if (!$baseUrl) {
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
@@ -31,13 +37,15 @@ if (!$baseUrl) {
     $baseUrl = $scheme . '://' . $host . ($scriptDir ?: '');
 }
 $baseUrl = rtrim($baseUrl, '/') . '/';
-define('BASE_URL', $baseUrl);
+if (!defined('BASE_URL')) {
+    define('BASE_URL', $baseUrl);
+}
 
 // Database
-define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
-define('DB_NAME', getenv('DB_NAME') ?: 'crms');
-define('DB_USER', getenv('DB_USER') ?: 'root');
-define('DB_PASS', getenv('DB_PASS') ?: '');
+if (!defined('DB_HOST')) define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+if (!defined('DB_NAME')) define('DB_NAME', getenv('DB_NAME') ?: 'crms');
+if (!defined('DB_USER')) define('DB_USER', getenv('DB_USER') ?: 'root');
+if (!defined('DB_PASS')) define('DB_PASS', getenv('DB_PASS') ?: '');
 
 // Email (optional, can be overridden via settings table)
 define('MAIL_FROM', getenv('MAIL_FROM') ?: 'no-reply@crms.local');
