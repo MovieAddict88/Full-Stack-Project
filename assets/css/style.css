@@ -1,0 +1,73 @@
+:root {
+    --primary-color: #ff4757;
+    --primary-hover: #e84118;
+    --dark-color: #2f3542;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--dark-color);
+}
+
+.text-danger {
+    color: var(--primary-color) !important;
+}
+
+.btn-danger {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-danger:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-outline-danger {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.bg-danger {
+    background-color: var(--primary-color) !important;
+}
+
+.restaurant-card {
+    transition: transform 0.2s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
+}
+
+.hero-section {
+    background: linear-gradient(rgba(255, 71, 87, 0.9), rgba(255, 71, 87, 0.9)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.input-group-text {
+    background-color: white;
+    border-right: none;
+}
+
+.input-group .form-control {
+    border-left: none;
+}
+
+.navbar-brand img {
+    border-radius: 8px;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.badge.bg-warning {
+    color: var(--dark-color);
+}
