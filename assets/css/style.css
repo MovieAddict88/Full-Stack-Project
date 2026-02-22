@@ -1,0 +1,67 @@
+:root {
+    --bs-primary: #e67e22; /* Orange for food theme */
+    --bs-primary-rgb: 230, 126, 34;
+}
+
+.btn-primary {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+    background-color: #d35400;
+    border-color: #d35400;
+}
+
+.bg-primary {
+    background-color: var(--bs-primary) !important;
+}
+
+.text-primary {
+    color: var(--bs-primary) !important;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.category-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+.restaurant-card {
+    transition: transform 0.2s;
+}
+
+.restaurant-card:hover {
+    transform: scale(1.02);
+}
+
+.menu-item-card {
+    transition: background-color 0.2s;
+}
+
+.menu-item-card:hover {
+    background-color: #fffaf5;
+}
+
+#cart-badge {
+    font-size: 0.6rem;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-weight: 500;
+}
